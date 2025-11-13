@@ -33,6 +33,10 @@ h1 {
   line-height: 1.1;
 }
 
+.ant-form-item-additional{
+  margin-left: 10px;
+}
+
 @media (prefers-color-scheme: light) {
   :root {
     color: #213547;

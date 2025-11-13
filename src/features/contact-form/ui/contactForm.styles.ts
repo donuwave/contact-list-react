@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { Form, Input } from "antd";
+import { Form } from "antd";
 
 export const SContactCreate = styled.div``;
 
@@ -13,10 +13,4 @@ export const SForm = styled(Form)`
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 18px;
-`;
-
-export const SInput = styled(Input)`
-  &::placeholder {
-    color: ${({ theme }) => theme.colors.text.secondary};
-  }
 `;

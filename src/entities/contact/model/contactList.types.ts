@@ -16,8 +16,10 @@ export interface IRemoveParams {
 
 export interface IContactListStore {
   data: IPeopleByLetter;
+  filter: string;
   create: (data: IContact) => void;
   edit: (data: IContact) => void;
   remove: (id: IRemoveParams) => void;
   removeAll: () => void;
+  setFilter: (search: string) => void;
 }

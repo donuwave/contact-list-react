@@ -6,10 +6,10 @@ import {
   useContactListStore,
 } from "@entities/contact";
 
-import { SCollapse, SContactList } from "./contactList.styles";
+import { SCollapse, SContactList } from "./contactExpandedList.styles";
 import { useContactEdit } from "@widgets/contact-edit";
 
-export const ContactList = () => {
+export const ContactExpandedList = () => {
   const { data, remove } = useContactListStore();
   const { setOpen, setData } = useContactEdit();
 
@@ -33,10 +33,11 @@ export const ContactList = () => {
       />
     ),
   }));
+  const defaultActiveKey = Object.keys(data);
 
   return (
     <SContactList>
-      <SCollapse defaultActiveKey={"А"} items={items} />
+      <SCollapse defaultActiveKey={defaultActiveKey} items={items} />
     </SContactList>
   );
 };

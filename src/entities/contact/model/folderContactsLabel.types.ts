@@ -1,4 +1,4 @@
-import type { RussianLetter } from "@widgets/contact-list";
+import type { RussianLetter } from "@entities/contact";
 
 export interface IFolderContactsLabel {
   letter: RussianLetter;

@@ -26,8 +26,16 @@ export const getAntDesignConfig = (theme: DefaultTheme): ThemeConfig => ({
       colorText: theme.colors.text.main,
       colorBgContainer: theme.colors.background.primary,
       colorBorder: theme.colors.border.main,
+      colorTextPlaceholder: theme.colors.text.secondary,
     },
     Modal: {
+      colorBgElevated: theme.colors.background.secondary,
+    },
+    Message: {
+      colorBgElevated: theme.colors.background.secondary,
+      colorText: theme.colors.text.main,
+    },
+    Drawer: {
       colorBgElevated: theme.colors.background.secondary,
     },
   },

@@ -1,7 +1,7 @@
-import { Button, notification } from "antd";
+import { Button, Input, message } from "antd";
 import { useContactListStore } from "@entities/contact";
 
-import { SContactCreate, SForm, SFormItem, SInput } from "./contactForm.styles";
+import { SContactCreate, SForm, SFormItem } from "./contactForm.styles";
 import { useForm } from "../lib/useForm";
 import type { FormikConfig } from "formik/dist/types";
 import type { IContactForm } from "../model/useForm.types";
@@ -14,23 +14,23 @@ export const ContactForm: FC<IContactFormEntity> = ({
   ...initialValues
 }) => {
   const { data } = useContactListStore();
-  const [api, contextHolder] = notification.useNotification();
+  const [api, contextHolder] = message.useMessage();
 
   const handleFormSubmit: FormikConfig<IContactForm>["onSubmit"] = (
     values,
     formikHelpers,
   ) => {
     const firstLetter = values.name[0].toUpperCase();
-    const isExist = data[firstLetter].findIndex(
+    const isExistContacts = data[firstLetter].findIndex(
       (el) => el.name.toLowerCase() === values.name.toLowerCase(),
     );
 
-    if (isExist !== -1) {
-      api.warning({
-        message: `${values.name} уже существует в списке`,
-        placement: "bottomLeft",
-      });
+    const isExist =
+      initialValues.name?.toLowerCase() !== values.name.toLowerCase() &&
+      isExistContacts !== -1;
 
+    if (isExist) {
+      api.warning(`${values.name} уже существует в списке`);
       return;
     }
 
@@ -51,33 +51,33 @@ export const ContactForm: FC<IContactFormEntity> = ({
           validateStatus={form.name.validateStatus}
           help={form.name.help}
         >
-          <SInput
+          <Input
             value={form.name.value}
             onChange={(e) => form.name.onChange(e)}
             size="large"
-            placeholder={"Имя"}
+            placeholder="Введите имя"
           />
         </SFormItem>
         <SFormItem
           validateStatus={form.position.validateStatus}
           help={form.position.help}
         >
-          <SInput
+          <Input
             value={form.position.value}
             onChange={(e) => form.position.onChange(e)}
             size="large"
-            placeholder="Должность"
+            placeholder="Введите должность"
           />
         </SFormItem>
         <SFormItem
           validateStatus={form.phone.validateStatus}
           help={form.phone.help}
         >
-          <SInput
+          <Input
             value={form.phone.value}
             onChange={(e) => form.phone.onChange(e)}
             size="large"
-            placeholder="Телефон"
+            placeholder="Введите телефон"
           />
         </SFormItem>
 
