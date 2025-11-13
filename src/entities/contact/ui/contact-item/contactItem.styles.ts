@@ -1,7 +1,14 @@
 import styled from "styled-components";
 import { Button } from "antd";
+import { motion } from "framer-motion";
 
-export const SContactItem = styled.div`
+export const SContactItem = styled(motion.li).attrs({
+  layout: true,
+  initial: { opacity: 0, y: -4 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: 4 },
+  transition: { duration: 0.2 },
+})`
   display: grid;
   align-items: center;
   justify-content: center;
