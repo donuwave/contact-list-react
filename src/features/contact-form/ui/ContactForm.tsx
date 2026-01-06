@@ -5,7 +5,7 @@ import { SContactCreate, SForm, SFormItem } from "./contactForm.styles";
 import { useForm } from "../lib/useForm";
 import type { FormikConfig } from "formik/dist/types";
 import type { IContactForm } from "../model/useForm.types";
-import type { FC } from "react";
+import type { ChangeEvent, FC } from "react";
 import type { IContactFormEntity } from "../model/contactForm.types";
 
 export const ContactForm: FC<IContactFormEntity> = ({
@@ -53,7 +53,9 @@ export const ContactForm: FC<IContactFormEntity> = ({
         >
           <Input
             value={form.name.value}
-            onChange={(e) => form.name.onChange(e)}
+            onChange={(e: ChangeEvent<HTMLInputElement>) =>
+              form.name.onChange(e)
+            }
             size="large"
             placeholder="Введите имя"
           />
@@ -64,7 +66,9 @@ export const ContactForm: FC<IContactFormEntity> = ({
         >
           <Input
             value={form.position.value}
-            onChange={(e) => form.position.onChange(e)}
+            onChange={(e: ChangeEvent<HTMLInputElement>) =>
+              form.position.onChange(e)
+            }
             size="large"
             placeholder="Введите должность"
           />
@@ -75,7 +79,9 @@ export const ContactForm: FC<IContactFormEntity> = ({
         >
           <Input
             value={form.phone.value}
-            onChange={(e) => form.phone.onChange(e)}
+            onChange={(e: ChangeEvent<HTMLInputElement>) =>
+              form.phone.onChange(e)
+            }
             size="large"
             placeholder="Введите телефон"
           />

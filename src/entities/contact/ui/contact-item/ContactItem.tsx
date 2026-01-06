@@ -21,8 +21,16 @@ export const ContactItem: FC<IContactItem> = ({ person, onEdit, onRemove }) => {
       <SPosition>{person.position}</SPosition>
       <SPhone href={`tel:${person.phone}`}>{person.phone}</SPhone>
       <SActions>
-        <SEdit onClick={handleEdit} icon={<Pen />} />
-        <SRemove onClick={handleRemove} icon={<Trash />} />
+        <SEdit
+          onClick={handleEdit}
+          icon={<Pen />}
+          data-testid="contact-edit-button"
+        />
+        <SRemove
+          onClick={handleRemove}
+          icon={<Trash />}
+          data-testid="contact-remove-button"
+        />
       </SActions>
     </SContactItem>
   );

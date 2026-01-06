@@ -6,7 +6,6 @@ export const PublicLayout: FC<PropsWithChildren> = ({ children }) => {
   return (
     <SLayout>
       <Header />
-
       <SContent>{children}</SContent>
     </SLayout>
   );
