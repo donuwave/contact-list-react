@@ -112,4 +112,27 @@ describe("ContactListPage", () => {
       phone: "89001234568",
     });
   });
+
+  test("удаляет контакт через страницу и обновляет store", async () => {
+    const user = userEvent.setup();
+    useContactListStore.getState().create({
+      id: "1",
+      name: "Иван",
+      position: "Dev",
+      phone: "89001234567",
+    });
+
+    renderPage();
+
+    const contactItem = screen.getByText("Иван").closest("li");
+    expect(contactItem).not.toBeNull();
+
+    const removeButton = within(contactItem as HTMLElement).getByTestId(
+      "contact-remove-button",
+    );
+    await user.click(removeButton);
+
+    const data = useContactListStore.getState().data;
+    expect(data["И"]).toHaveLength(0);
+  });
 });
