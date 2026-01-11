@@ -22,9 +22,6 @@ module.exports = {
   ],
   extends: [
     'react-app',
-    'airbnb',
-    'airbnb-typescript',
-    'airbnb/hooks',
     'eslint:recommended',
     'plugin:@typescript-eslint/recommended',
     'plugin:prettier/recommended',

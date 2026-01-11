@@ -1,4 +1,4 @@
-import { v4 as uuidv4 } from "uuid";
+import { v4 as uuidv4 } from 'uuid';
 
 import { ContactExpandedList } from "@widgets/contact-expanded-list";
 import { ContactEditProvider, ContactEdit } from "@widgets/contact-edit";
@@ -14,7 +14,7 @@ import {
   SMain,
   SWrapperCreateForm,
 } from "./contactList.styles";
-import { useState } from "react";
+import { useState } from 'react';
 
 export const ContactListPage = () => {
   const { create, removeAll } = useContactListStore();
@@ -47,7 +47,7 @@ export const ContactListPage = () => {
 
         <SMain>
           <SWrapperCreateForm>
-            <ContactForm submitText={"Добавить"} onSubmit={handleSubmit} />
+          <ContactForm submitText={'Добавить'} onSubmit={handleSubmit} />
           </SWrapperCreateForm>
 
           <ContactExpandedList />
